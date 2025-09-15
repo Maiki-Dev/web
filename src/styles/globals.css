@@ -1,0 +1,248 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #0a0e1a;
+  --background-secondary: #0f1425;
+  --foreground: #ffffff;
+  --card: #1a1f2e;
+  --card-foreground: #ffffff;
+  --popover: #1a1f2e;
+  --popover-foreground: #ffffff;
+  --primary: #00bcd4;
+  --primary-dark: #0097a7;
+  --primary-foreground: #000000;
+  --secondary: #2a3441;
+  --secondary-dark: #3d4a5c;
+  --secondary-foreground: #ffffff;
+  --muted: #252b3a;
+  --muted-foreground: #a1a8b6;
+  --accent: #26c6da;
+  --accent-dark: #00acc1;
+  --accent-foreground: #000000;
+  --destructive: #f44336;
+  --destructive-foreground: #ffffff;
+  --border: #2a3441;
+  --input: transparent;
+  --input-background: #252b3a;
+  --switch-background: #2a3441;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #00bcd4;
+  --chart-1: #00bcd4;
+  --chart-2: #8b5cf6;
+  --chart-3: #4caf50;
+  --chart-4: #ff9800;
+  --chart-5: #f44336;
+  --radius: 0.75rem;
+  --sidebar: #1a1f2e;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00bcd4;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #252b3a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a3441;
+  --sidebar-ring: #00bcd4;
+}
+
+.dark {
+  --background: #08111f;
+  --background-secondary: #0d1624;
+  --foreground: #ffffff;
+  --card: #151b28;
+  --card-foreground: #ffffff;
+  --popover: #151b28;
+  --popover-foreground: #ffffff;
+  --primary: #26c6da;
+  --primary-dark: #00acc1;
+  --primary-foreground: #000000;
+  --secondary: #1e2a3a;
+  --secondary-dark: #2a3441;
+  --secondary-foreground: #ffffff;
+  --muted: #1a2332;
+  --muted-foreground: #9aa4b2;
+  --accent: #00e5ff;
+  --accent-dark: #00b8d4;
+  --accent-foreground: #000000;
+  --destructive: #f44336;
+  --destructive-foreground: #ffffff;
+  --border: #1e2a3a;
+  --input: #1a2332;
+  --ring: #26c6da;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #26c6da;
+  --chart-2: #8b5cf6;
+  --chart-3: #4caf50;
+  --chart-4: #ff9800;
+  --chart-5: #f44336;
+  --sidebar: #151b28;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #26c6da;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1a2332;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e2a3a;
+  --sidebar-ring: #26c6da;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--background);
+  }
+}
+
+/* Virtual Core Utilities */
+@layer utilities {
+  .card-hover {
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .button-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
+  }
+  
+  .button-primary:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  .section-spacing {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  
+  .container-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  @media (min-width: 640px) {
+    .container-padding {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
